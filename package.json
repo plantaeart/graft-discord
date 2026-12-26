@@ -1,0 +1,9 @@
+{
+  "name": "graft-discord",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=23.6" },
+  "scripts": {
+    "test": "node --test core/"
+  }
+}

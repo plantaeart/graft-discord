@@ -1,6 +1,6 @@
 ---
 name: discord-setup
-description: Use when the user wants to connect a Discord server to this Graft, set up the bot for the first time, or fix a connection that does not work (no server listed, missing permissions, "used disallowed intents").
+description: Use when the user wants to connect a Discord server to this Graft, set up the bot for the first time, or fix a connection that does not work (no server listed, missing permissions, "used disallowed intents"). To show what the Graft can do once connected, use the discord-guide skill.
 ---
 
 # Connect a Discord server
@@ -13,7 +13,7 @@ A bot cannot create a server: the user creates it, or picks one they already hav
 
 1. **The server.** Ask the user to create their Discord server (the + button at the bottom of the server list, then "Create My Own"), or to tell you which one they want managed. Wait for their answer.
 2. **The application and its bot.** Ask them to open the Discord Developer Portal (discord.com/developers/applications), create an application, open its **Bot** page and press **Reset Token**. They keep the token; they do not paste it in the chat.
-3. **The intents.** On the same Bot page, ask them to turn on **Server Members Intent** and **Message Content Intent**, then save.
+3. **The intent.** On the same Bot page, ask them to turn on **Server Members Intent**, then save. It lets the tools list the members. No other intent is needed: the loaded tools do not read messages.
 4. **The invite.** Ask for the Application ID (General Information page). Give them this address with the ID in place of CLIENT_ID, and ask them to open it, pick the server and authorize:
 
    ```
@@ -32,5 +32,5 @@ A bot cannot create a server: the user creates it, or picks one they already hav
 | What you see                      | What to say                                          |
 | --------------------------------- | ---------------------------------------------------- |
 | No Discord tool                   | The token is not added, or the chat was not reloaded: step 5 |
-| "Used disallowed intents"         | The intents of step 3 are off                        |
+| "Used disallowed intents"         | The Server Members Intent of step 3 is off           |
 | "Missing Access" or "Missing Permissions" | The bot lacks a permission, or a role sits above it: steps 4 and 7 |

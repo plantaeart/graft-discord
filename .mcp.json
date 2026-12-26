@@ -4,7 +4,8 @@
       "command": "npx",
       "args": ["-y", "@pasympa/discord-mcp@2.8.0"],
       "env": {
-        "DISCORD_MCP_TOOLSETS": "discovery,channels,permissions,roles,members,moderation"
+        "DISCORD_MCP_TOOLSETS": "discovery,channels,permissions,roles,members,moderation",
+        "DISCORD_MESSAGE_CONTENT": "false"
       }
     }
   }

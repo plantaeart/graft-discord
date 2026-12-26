@@ -12,3 +12,9 @@ What each release changes. Add your lines under Unreleased while you work; befor
 - Servers page (sidebar): shows the channels, roles and manual steps of each managed server from its snapshot, with Refresh and Audit permissions buttons.
 - Home cards: Connect my server, Check my servers.
 - Logo (`assets/logo.svg`): a speech bubble with a `#`.
+- `discord-guide` skill and a "How do I use it?" home card: a step-by-step walkthrough, from the bot to the first request.
+- Step-by-step setup in the README.
+
+### Changed
+
+- The bot no longer asks for the Message Content intent; no loaded tool reads messages.

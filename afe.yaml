@@ -14,6 +14,9 @@ cards:
   - title: Check my servers
     description: Refresh what the assistant knows about your servers
     prompt: Refresh the snapshot of each of my Discord servers with the discord-manage skill, then tell me what changed.
+  - title: How do I use it?
+    description: A step-by-step walkthrough, from the bot to the first request
+    prompt: Walk me through using this Graft with my Discord server, step by step, starting from what is already set up. Use the discord-guide skill.
 
 # The Discord MCP server of .mcp.json. No `requires:`: the Graft must load before the token exists, so the assistant can guide the user through the setup.
 mcp:
