@@ -4,6 +4,8 @@ What each release changes. Add your lines under Unreleased while you work; befor
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-26
+
 ### Added
 
 - Discord MCP server (`@pasympa/discord-mcp`, pinned) with the bot token as a key: channels, permissions, roles, members and moderation tools.
