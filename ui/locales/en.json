@@ -1,0 +1,26 @@
+{
+	"discord": {
+		"servers": {
+			"loading": "Loading the servers…",
+			"folder": "Folder",
+			"server": "Server",
+			"addFolder": "Add a folder",
+			"chooseFolder": "Choose a folder",
+			"noFolder": "Open a Dev chat in a folder for your servers, or add a folder here. This page reads the snapshots the assistant writes there.",
+			"empty": "No server here yet. The assistant writes a snapshot for each server it manages in the folder of the chat it works in.",
+			"connect": "Connect my server",
+			"refresh": "Refresh",
+			"audit": "Audit permissions",
+			"members": "{count, plural, one {# member} other {# members}}",
+			"updated": "Snapshot from {date}",
+			"never": "No snapshot date",
+			"todo": "To do in Discord",
+			"channels": "Channels",
+			"noChannel": "No channel.",
+			"roles": "Roles",
+			"noRole": "No role.",
+			"truncated": "Only the first 100 folders were looked into, so a server in a later folder is not shown. Use a folder made for your servers.",
+			"gone": "This folder is not there any more. Put it back, or add another folder."
+		}
+	}
+}

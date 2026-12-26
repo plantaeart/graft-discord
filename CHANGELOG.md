@@ -1,0 +1,14 @@
+# Changelog
+
+What each release changes. Add your lines under Unreleased while you work; before `afe graft publish`, rename it to `## [x.y.z] - YYYY-MM-DD` and commit.
+
+## [Unreleased]
+
+### Added
+
+- Discord MCP server (`@pasympa/discord-mcp`, pinned) with the bot token as a key: channels, permissions, roles, members and moderation tools.
+- `discord-setup` skill: guides the user through creating the bot, inviting it and linking the token.
+- `discord-manage` skill: rules for acting on a server, and the snapshot each server gets.
+- Servers page (sidebar): shows the channels, roles and manual steps of each managed server from its snapshot, with Refresh and Audit permissions buttons.
+- Home cards: Connect my server, Check my servers.
+- Logo (`assets/logo.svg`): a speech bubble with a `#`.

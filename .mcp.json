@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "discord": {
+      "command": "npx",
+      "args": ["-y", "@pasympa/discord-mcp@2.8.0"],
+      "env": {
+        "DISCORD_MCP_TOOLSETS": "discovery,channels,permissions,roles,members,moderation"
+      }
+    }
+  }
+}

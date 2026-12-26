@@ -1,0 +1,45 @@
+# Graft with a UI part: what users see (branding, modules, optionally other Grafts). Edit it, then run `afe check` here.
+# `afe`: the AFE version this Graft runs. `id`: lowercase-kebab, the source of this Graft's modules (`<id>/<module>`).
+afe: 0.58.0
+id: graft-discord
+title: Graft Discord
+logo: assets/logo.svg
+description: Connect your Discord servers and let the assistant set them up, check them and moderate them, with a page that shows every server it manages.
+
+# Prompt buttons on the home screen
+cards:
+  - title: Connect my server
+    description: Create a bot, invite it, and let the assistant manage your Discord server
+    prompt: I want to connect my Discord server. Use the discord-setup skill and guide me one step at a time.
+  - title: Check my servers
+    description: Refresh what the assistant knows about your servers
+    prompt: Refresh the snapshot of each of my Discord servers with the discord-manage skill, then tell me what changed.
+
+# The Discord MCP server of .mcp.json. No `requires:`: the Graft must load before the token exists, so the assistant can guide the user through the setup.
+mcp:
+  discord:
+    label: Discord
+    description:
+      en: Lets the assistant manage your Discord servers through your own bot.
+      fr: Permet à l’assistant de gérer vos serveurs Discord via votre propre bot.
+    keys:
+      - id: token
+        label: Bot token
+        send: env
+        name: DISCORD_TOKEN
+        hint: Discord Developer Portal, your application, Bot, Reset Token.
+
+modules:
+  - id: servers
+    label: { en: Servers, fr: Serveurs }
+    icon: message-circle
+    description:
+      en: See the Discord servers the assistant manages, their channels and roles, and ask it to refresh or audit them
+      fr: Voyez les serveurs Discord que l’assistant gère, leurs salons et leurs rôles, et demandez-lui de les actualiser ou de les auditer
+    sidebar: servers-page
+
+# The page reads the snapshots the assistant writes in the folder of the open Dev chat, or in a folder the user adds (read only).
+files:
+  chat: read
+  ask:
+    - { label: Servers, mode: read }
