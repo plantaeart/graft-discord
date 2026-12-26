@@ -4,6 +4,12 @@ What each release changes. Add your lines under Unreleased while you work; befor
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-26
+
+### Changed
+
+- The Servers page reads the servers from AFE's own data, one row per server saved by the assistant, instead of snapshot files in a folder: no folder to link, and it works in every chat type. Snapshots saved in a folder before this release show again after the assistant refreshes them.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

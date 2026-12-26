@@ -24,8 +24,7 @@ A bot cannot create a server: the user creates it, or picks one they already hav
 5. **The token in AFE.** Ask them to open AFE's MCP servers page, find **Discord** under this Graft, and add the bot token as its key. The token stays there. Then they reload the chat: the Discord tools arrive only after the reload. If the Discord tools are already there, this step is done.
 6. **Check.** List the servers the bot is in. If the user's server is not listed, the invite was not accepted: go back to step 4.
 7. **The bot's place.** List the roles. The bot manages only the roles below its own. If a role it must manage is above it, ask the user to drag the bot's role above it in Server Settings, Roles.
-8. **The folder.** The snapshot of each server is written in the folder of the chat you work in. If this chat has no folder, ask the user to open a Dev chat in a folder for their servers and continue there.
-9. **Done.** Go on with the discord-manage skill: write the snapshot, then offer to set the server up.
+8. **Done.** Go on with the discord-manage skill: write the snapshot, then offer to set the server up.
 
 ## When it does not work
 

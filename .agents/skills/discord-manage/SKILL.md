@@ -14,13 +14,11 @@ description: Use when the user asks to set up, change, check or moderate a Disco
 
 ## Snapshot
 
-The Servers page shows `<folder>/<slug>/server.json`, in the folder of the chat you work in: one folder per server, `slug` = the server name in lowercase with `-` in place of anything else. Write it after every change, and when the user asks to refresh:
+The Servers page shows what you save with AFE's `graft_data_put` tool: graft `graft-discord`, collection `servers`, key = the server id, one row per server. Save it after every change, and when the user asks to refresh:
 
 ```json
 {
   "name": "My community",
-  "id": "123456789012345678",
-  "updatedAt": "2026-12-26T10:00:00.000Z",
   "members": 42,
   "categories": [{ "name": "Welcome", "channels": [{ "name": "rules", "type": "text" }] }],
   "roles": [{ "name": "Moderator", "color": "#3498db", "members": 3 }],
@@ -28,12 +26,12 @@ The Servers page shows `<folder>/<slug>/server.json`, in the folder of the chat 
 }
 ```
 
-- `name` and `id`: from the server information. `updatedAt`: now, as an ISO date. `members`: the member count when known.
+- `name`: from the server information. `members`: the member count when known.
 - `categories`: in display order; a channel with no category goes under a category named `Channels`. `type`: `text`, `voice`, `forum`, `announcement` or `stage`.
 - `roles`: top to bottom; `color` is `#rrggbb` or left out; `members` only when known.
 - `todo`: what the user has to do by hand in Discord (next section). Leave it out when there is nothing.
 
-The page reads nothing else. A snapshot cannot restore a server, so never promise a backup or an undo.
+The page shows the row in every chat that loads this Graft, with the date of the last save. It reads nothing else. A snapshot cannot restore a server, so never promise a backup or an undo.
 
 ## What the tools cannot do
 
