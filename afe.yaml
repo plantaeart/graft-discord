@@ -40,9 +40,3 @@ modules:
       en: See the Discord servers the assistant manages, their channels and roles, and ask it to refresh or audit them
       fr: Voyez les serveurs Discord que l’assistant gère, leurs salons et leurs rôles, et demandez-lui de les actualiser ou de les auditer
     sidebar: servers-page
-
-# The page reads the snapshots the assistant writes in the folder of the open Dev chat, or in a folder the user adds (read only).
-files:
-  chat: read
-  ask:
-    - { label: Servers, mode: read }

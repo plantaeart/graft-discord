@@ -2,25 +2,18 @@
 	"discord": {
 		"servers": {
 			"loading": "Chargement des serveurs…",
-			"folder": "Dossier",
 			"server": "Serveur",
-			"addFolder": "Ajouter un dossier",
-			"chooseFolder": "Choisir un dossier",
-			"noFolder": "Ouvrez une conversation Dev dans un dossier pour vos serveurs, ou ajoutez un dossier ici. Cette page lit les instantanés que l’assistant y écrit.",
-			"empty": "Aucun serveur ici pour l’instant. L’assistant écrit un instantané pour chaque serveur qu’il gère dans le dossier de la conversation où il travaille.",
+			"empty": "Aucun serveur ici pour l’instant. Demandez à l’assistant d’en connecter un : il enregistre ici chaque serveur qu’il gère.",
 			"connect": "Connecter mon serveur",
 			"refresh": "Actualiser",
 			"audit": "Auditer les permissions",
 			"members": "{count, plural, one {# membre} other {# membres}}",
 			"updated": "Instantané du {date}",
-			"never": "Pas de date d’instantané",
 			"todo": "À faire dans Discord",
 			"channels": "Salons",
 			"noChannel": "Aucun salon.",
 			"roles": "Rôles",
-			"noRole": "Aucun rôle.",
-			"truncated": "Seuls les 100 premiers dossiers ont été examinés : un serveur dans un dossier suivant n’est pas affiché. Utilisez un dossier fait pour vos serveurs.",
-			"gone": "Ce dossier n’est plus là. Remettez-le en place ou ajoutez un autre dossier."
+			"noRole": "Aucun rôle."
 		}
 	}
 }

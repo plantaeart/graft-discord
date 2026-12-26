@@ -1,30 +1,25 @@
-// The snapshot the discord-manage skill writes for each server it manages (`<slug>/server.json` in the folder the chat
-// works in), read as untrusted data. Erasable TypeScript only: node reads it as it is, and `afe check` compiles it.
+// The servers the discord-manage skill saves for the Servers page: one row per server in this Graft's `servers` collection,
+// key = the server id, read as untrusted data. Erasable TypeScript only: node reads it as it is, and `afe check` compiles it.
 
 export type Channel = { name: string; type: string };
 export type Category = { name: string; channels: Channel[] };
 export type Role = { name: string; color: string | null; members: number | null };
-export type Server = {
-	slug: string;
+/** What a row's value holds: the server as the assistant last read it. */
+export type Snapshot = {
 	name: string;
-	id: string | null;
-	/** An ISO date, when the snapshot holds one that is a date. */
-	updatedAt: string | null;
 	members: number | null;
 	categories: Category[];
 	roles: Role[];
 	/** What the user has to do by hand in Discord. */
 	todo: string[];
 };
+export type Server = Snapshot & { key: string; updatedAt: string };
 
-/** One entry of `afe.files.list`. */
-export type List = (path: string) => Promise<{ name: string; kind: string }[]>;
-/** `afe.files.read` on a root: the text of a file. */
-export type Read = (path: string) => Promise<string>;
-
-const SNAPSHOT = 'server.json';
-/** How many sub-folders are looked into for a snapshot; more than that is left out and reported. */
-const MAX_FOLDERS = 100;
+/** `afe.data.list` on the collection: a page of rows in key order, and the cursor of the next page (null at the end). */
+export type Page = (cursor?: string) => Promise<{
+	rows: { key: string; value: unknown; updatedAt: string }[];
+	cursor: string | null;
+}>;
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -49,25 +44,13 @@ function named<T>(value: unknown, keep: (entry: Record<string, unknown>, name: s
 	});
 }
 
-/** The server a snapshot describes, or null when the text is not one. What is not well formed is left out. */
-export function parseServer(slug: string, source: string): Server | null {
-	let data: unknown;
-	try {
-		data = JSON.parse(source);
-	} catch {
-		return null;
-	}
-	const root = object(data);
+/** The server a row's value describes, or null when the value is not one. What is not well formed is left out. */
+export function parseServer(value: unknown): Snapshot | null {
+	const root = object(value);
 	const name = text(root?.name);
 	if (!root || !name) return null;
-	const id = typeof root.id === 'number' ? String(root.id) : text(root.id);
-	const updatedAt = text(root.updatedAt);
-	const todo = Array.isArray(root.todo) ? root.todo.flatMap((entry) => text(entry) ?? []) : [];
 	return {
-		slug,
 		name,
-		id,
-		updatedAt: updatedAt && !Number.isNaN(Date.parse(updatedAt)) ? updatedAt : null,
 		members: count(root.members),
 		categories: named(root.categories, (category, categoryName) => ({
 			name: categoryName,
@@ -77,28 +60,21 @@ export function parseServer(slug: string, source: string): Server | null {
 			const color = text(role.color);
 			return { name: roleName, color: color && HEX.test(color) ? color : null, members: count(role.members) };
 		}),
-		todo
+		todo: Array.isArray(root.todo) ? root.todo.flatMap((entry) => text(entry) ?? []) : []
 	};
 }
 
-/**
- * The servers of a folder: its sub-folders that hold a `server.json` this reads, by folder name. `truncated` when the
- * folder has more sub-folders than are looked into, so a server in them is not shown.
- */
-export async function loadServers(list: List, read: Read): Promise<{ servers: Server[]; truncated: boolean }> {
-	const entries = await list('');
-	const folders = entries
-		.filter((entry) => entry.kind === 'folder' && !entry.name.startsWith('.'))
-		.map((entry) => entry.name)
-		.sort();
-	const servers = await Promise.all(
-		folders.slice(0, MAX_FOLDERS).map(async (slug) => {
-			try {
-				return parseServer(slug, await read(`${slug}/${SNAPSHOT}`));
-			} catch {
-				return null; // no snapshot in this folder, or it could not be read
-			}
-		})
-	);
-	return { servers: servers.filter((server): server is Server => server !== null), truncated: folders.length > MAX_FOLDERS };
+/** The servers of the collection: every page, in key order. A row that holds no snapshot is left out. */
+export async function loadServers(page: Page): Promise<Server[]> {
+	const servers: Server[] = [];
+	let cursor: string | undefined;
+	do {
+		const next = await page(cursor);
+		for (const row of next.rows) {
+			const snapshot = parseServer(row.value);
+			if (snapshot) servers.push({ ...snapshot, key: row.key, updatedAt: row.updatedAt });
+		}
+		cursor = next.cursor ?? undefined;
+	} while (cursor);
+	return servers;
 }
