@@ -48,7 +48,12 @@
 				variant="primary"
 				icon="plug"
 				onclick={() =>
-					afe.send('I want to connect my Discord server. Use the discord-setup skill and guide me one step at a time.')}
+					void afe.confirmSend(
+						'I want to connect my Discord server. Use the discord-setup skill and guide me one step at a time.',
+						{
+							note: 'discord connect; if this chat has no Discord tools or no discord-setup skill, tell the user to load Graft Discord in it (Toolbox, Grafts) and stop'
+						}
+					)}
 			>
 				{afe.t('discord.servers.connect')}
 			</BaseButton>
