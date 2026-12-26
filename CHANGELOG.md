@@ -4,6 +4,12 @@ What each release changes. Add your lines under Unreleased while you work; befor
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+
+### Changed
+
+- "Connect my server" on the Servers page shows the message and lets the user pick the chat it goes to (a new chat, the open chat or another one) before sending.
+
 ## [0.2.0] - 2026-12-26
 
 ### Changed
