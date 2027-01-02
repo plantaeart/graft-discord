@@ -4,6 +4,8 @@ What each release changes. Add your lines under Unreleased while you work; befor
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-02
+
 ### Added
 
 - Quick tools on AFE's start screen: Audit permissions.
