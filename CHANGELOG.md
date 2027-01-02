@@ -4,6 +4,15 @@ What each release changes. Add your lines under Unreleased while you work; befor
 
 ## [Unreleased]
 
+### Added
+
+- Quick tools on AFE's start screen: Audit permissions.
+
+### Changed
+
+- "Check my servers" and "Audit permissions" offer Set up until the Discord server is ready.
+- `afe.yaml` names no AFE version: this Graft has its own.
+
 ## [0.3.0] - 2026-12-26
 
 ### Changed
