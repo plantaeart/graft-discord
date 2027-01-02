@@ -1,6 +1,5 @@
 # Graft with a UI part: what users see (branding, modules, optionally other Grafts). Edit it, then run `afe check` here.
-# `afe`: the AFE version this Graft runs. `id`: lowercase-kebab, the source of this Graft's modules (`<id>/<module>`).
-afe: 0.58.0
+# `id`: lowercase-kebab, the source of this Graft's modules (`<id>/<module>`).
 id: graft-discord
 title: Graft Discord
 logo: assets/logo.svg
@@ -14,9 +13,14 @@ cards:
   - title: Check my servers
     description: Refresh what the assistant knows about your servers
     prompt: Refresh the snapshot of each of my Discord servers with the discord-manage skill, then tell me what changed.
+    mcp: [discord]
   - title: How do I use it?
     description: A step-by-step walkthrough, from the bot to the first request
     prompt: Walk me through using this Graft with my Discord server, step by step, starting from what is already set up. Use the discord-guide skill.
+  - title: "Audit permissions"
+    description: "Who can do what, and what looks risky"
+    prompt: "Audit the permissions of my Discord server and tell me what looks risky. Use the discord-manage skill. If I have several servers, ask me which one."
+    mcp: [discord]
 
 # The Discord MCP server of .mcp.json. No `requires:`: the Graft must load before the token exists, so the assistant can guide the user through the setup.
 mcp:
